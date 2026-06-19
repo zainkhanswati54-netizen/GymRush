@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d0d1a">
+<title>GymRush — Idle Fitness Empire</title>
+
+<!-- ═══════ STYLES (load order matters: tokens → base → components) ═══════ -->
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/splash.css">
+<link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/tap-zone.css">
+<link rel="stylesheet" href="css/poses.css">
+<link rel="stylesheet" href="css/tabs.css">
+<link rel="stylesheet" href="css/cards.css">
+<link rel="stylesheet" href="css/overlays.css">
+</head>
+<body>
+
+<!-- ═══════════ SPLASH SCREEN ═══════════ -->
+<div id="splash" class="screen active">
+  <div class="splash-glow"></div>
+  <div class="splash-logo-wrap">
+    <div class="splash-logo">GymRush</div>
+    <div class="splash-tagline">Idle Fitness Empire</div>
+  </div>
+  <div class="splash-char" id="splash-char">🧍</div>
+  <div class="splash-story">
+    <div class="ch-label">📖 Chapter 1 — The Spark</div>
+    <p>You are <strong>Alex</strong> — recently dumped, fired, and evicted on the same Tuesday. With nothing left to lose, you walk into a rundown gym called <strong>Iron Paradise</strong> and make a deal with grumpy old Coach Marco: clean the place up and train hard, and you can stay for free.<br><br>What starts as desperation… becomes a <strong>legend</strong>. 💪</p>
+  </div>
+  <div class="splash-music-toggle" id="splash-music-toggle">
+    <span>🎵</span><span class="label">Music: ON</span>
+  </div>
+  <button class="btn-play" id="btn-play">START TRAINING</button>
+</div>
+
+<!-- ═══════════ GAME SCREEN ═══════════ -->
+<div id="game" class="screen">
+
+  <!-- HUD -->
+  <div class="hud">
+    <div class="hud-left">
+      <div class="hud-title">💪 GYMRUSH</div>
+      <div class="hud-story-tick" id="story-tick">Alex walks in for the first time...</div>
+    </div>
+    <div class="hud-center">
+      <div class="hud-level-ring" id="hud-lvl">1</div>
+      <div class="hud-level-label" id="hud-lvl-name">ROOKIE</div>
+    </div>
+    <div class="hud-right">
+      <div class="coin-pill">💰 <span class="amount" id="hud-coins">0</span></div>
+      <div class="prestige-pill" id="prestige-pill" style="display:none">🔥 <span id="prestige-count">0</span>x GP</div>
+    </div>
+    <div class="music-toggle-hud" id="music-toggle-hud">🔊</div>
+  </div>
+
+  <!-- Level Progress -->
+  <div class="level-progress-wrap">
+    <div class="lp-labels">
+      <span id="lp-left">Level 1 — Rookie</span>
+      <span id="lp-right">0 / 100</span>
+    </div>
+    <div class="lp-bar-bg"><div class="lp-bar-fill" id="lp-fill" style="width:0%"></div></div>
+  </div>
+
+  <!-- TAP ZONE -->
+  <div class="tap-zone" id="tap-zone">
+    <div class="gym-bg">🏋️‍♀️<span style="flex:1"></span>🚴</div>
+    <div class="gym-equipment" id="gym-equipment">🥊</div>
+    <div class="pose-caption" id="pose-caption">Taking a breather...</div>
+    <div class="tap-char-wrap" id="tap-char-wrap">
+      <div class="tap-char pose-active" id="tap-char">🧍</div>
+    </div>
+    <div class="tap-pet" id="tap-pet" style="display:none">🐹</div>
+    <div class="tap-hint">TAP TO TRAIN</div>
+  </div>
+
+  <!-- Stats Row -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="sv" id="st-str">0</div>
+      <div class="sl">💪 Strength</div>
+    </div>
+    <div class="stat-card">
+      <div class="sv" id="st-tap">1</div>
+      <div class="sl">👆 Per Tap</div>
+    </div>
+    <div class="stat-card">
+      <div class="sv" id="st-sec">0</div>
+      <div class="sl">⚡ Per Sec</div>
+    </div>
+  </div>
+
+  <!-- Tab Bar -->
+  <div class="tab-bar">
+    <button class="tb-btn active" data-tab="upgrades" onclick="switchTab('upgrades')">
+      <span class="tb-icon">⬆️</span>TRAIN
+    </button>
+    <button class="tb-btn" data-tab="chars" onclick="switchTab('chars')">
+      <span class="tb-icon">🦸</span>CREW
+    </button>
+    <button class="tb-btn" data-tab="goals" onclick="switchTab('goals')">
+      <span class="tb-icon">🏆</span>GOALS
+    </button>
+    <button class="tb-btn" data-tab="story" onclick="switchTab('story')">
+      <span class="tb-icon">📖</span>STORY
+    </button>
+    <button class="tb-btn" data-tab="prestige" onclick="switchTab('prestige')">
+      <span class="tb-icon">🔥</span>REBIRTH
+    </button>
+  </div>
+
+  <!-- Tab Panels -->
+  <div class="tab-panels">
+    <div class="tab-panel active" id="panel-upgrades"></div>
+    <div class="tab-panel" id="panel-chars"></div>
+    <div class="tab-panel" id="panel-goals"></div>
+    <div class="tab-panel" id="panel-story"></div>
+    <div class="tab-panel" id="panel-prestige"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Rage Mode overlay -->
+<div class="rage-overlay" id="rage-overlay"></div>
+<div class="rage-banner" id="rage-banner">🔥 RAGE MODE! ×3 STRENGTH</div>
+<div class="rage-meter-wrap" id="rage-meter-wrap">
+  <div class="rage-meter-bg"><div class="rage-meter-fill" id="rage-meter-fill" style="width:100%"></div></div>
+</div>
+
+<!-- Frenzy (Golden Shaker) banner -->
+<div class="frenzy-banner" id="frenzy-banner">⚡ FRENZY ACTIVATED! +500% INCOME</div>
+
+<!-- Level-up blast flash -->
+<div class="lvl-flash" id="lvl-flash" style="display:none"></div>
+
+<!-- Level-Up Overlay -->
+<div class="levelup-overlay" id="lu-overlay" onclick="closeLevelUp()">
+  <div class="levelup-box" onclick="event.stopPropagation()">
+    <div class="lu-emoji" id="lu-emoji">🏋️</div>
+    <div class="lu-title">LEVEL UP!</div>
+    <div class="lu-sub" id="lu-sub">You reached Level 2 — Beginner!</div>
+    <button class="btn-close-lu" onclick="closeLevelUp()">KEEP GOING 💪</button>
+  </div>
+</div>
+
+<!-- Prestige Confirm Overlay -->
+<div class="prestige-overlay" id="prestige-overlay">
+  <div class="prestige-box">
+    <div>🔥</div>
+    <div class="pb-title">REBIRTH?</div>
+    <div class="pb-sub">You will reset your coins and upgrades, but earn a permanent <strong>Golden Protein</strong> multiplier that stacks every rebirth.</div>
+    <div class="pb-reward" id="pb-reward-text">+1 Golden Protein Token → All gains ×1.5</div>
+    <div class="pb-btns">
+      <button class="pb-confirm" onclick="confirmPrestige()">REBIRTH!</button>
+      <button class="pb-cancel" onclick="closePrestigeOverlay()">CANCEL</button>
+    </div>
+  </div>
+</div>
+
+<!-- Gacha Unboxing Overlay -->
+<div class="gacha-overlay" id="gacha-overlay">
+  <div class="gacha-box">
+    <div class="gacha-capsule" id="gacha-capsule">🎁</div>
+    <div class="gacha-rarity-tag" id="gacha-rarity-tag">RARE</div>
+    <div class="gacha-result-name" id="gacha-result-name">Iron Coach</div>
+    <div class="gacha-result-bonus" id="gacha-result-bonus">×1.4 all gains</div>
+    <button class="btn-gacha-close" id="btn-gacha-close" onclick="closeGachaOverlay()">SWEET! 💪</button>
+  </div>
+</div>
+
+<!-- ═══════ SCRIPTS — load order matters ═══════ -->
+<!-- Data (no dependencies) -->
+<script src="js/data/levels.js"></script>
+<script src="js/data/upgrades.js"></script>
+<script src="js/data/characters.js"></script>
+<script src="js/data/pets.js"></script>
+<script src="js/data/gacha.js"></script>
+<script src="js/data/achievements.js"></script>
+<script src="js/data/story.js"></script>
+<script src="js/data/dailyGoals.js"></script>
+<script src="js/data/poses.js"></script>
+
+<!-- Core (depends on data) -->
+<script src="js/core/state.js"></script>
+<script src="js/core/save.js"></script>
+<script src="js/core/utils.js"></script>
+<script src="js/core/audioManager.js"></script>
+<script src="js/core/musicManager.js"></script>
+
+<!-- UI render functions (depend on core + data) -->
+<script src="js/ui/hudRender.js"></script>
+<script src="js/ui/upgradeRender.js"></script>
+<script src="js/ui/crewRender.js"></script>
+<script src="js/ui/goalsRender.js"></script>
+<script src="js/ui/storyRender.js"></script>
+<script src="js/ui/prestigeRender.js"></script>
+<script src="js/ui/renderAll.js"></script>
+
+<!-- Systems (depend on core + data + ui) -->
+<script src="js/systems/poseSystem.js"></script>
+<script src="js/systems/swoleSystem.js"></script>
+<script src="js/systems/rageSystem.js"></script>
+<script src="js/systems/shakerSystem.js"></script>
+<script src="js/systems/gachaSystem.js"></script>
+<script src="js/systems/shopSystem.js"></script>
+<script src="js/systems/achievementSystem.js"></script>
+<script src="js/systems/dailyGoalSystem.js"></script>
+<script src="js/systems/prestigeSystem.js"></script>
+<script src="js/systems/tapSystem.js"></script>
+
+<!-- Bootstrap (depends on everything above) -->
+<script src="js/main.js"></script>
+</body>
+</html>

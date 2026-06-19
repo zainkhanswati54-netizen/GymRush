@@ -1,0 +1,124 @@
+/* ═══════════════════════════════════════════════
+   poses.css — Idle Rest Poses & Workout Pose Commands
+   The character cycles through these states:
+   - "active"  : default standing/bouncy idle (during play)
+   - "idle-sit": after inactivity, character sits down to rest
+   - "idle-stretch": stretching animation during long inactivity
+   - "idle-drink": drinking water animation
+   - pose commands (squat/pushup/jump/flex) triggered by Coach
+     callouts during active tapping streaks
+═══════════════════════════════════════════════ */
+
+/* Default active idle bounce — subtle, always running unless overridden */
+.tap-char.pose-active {
+  animation: poseActiveBounce 1.8s ease-in-out infinite;
+}
+@keyframes poseActiveBounce {
+  0%,100% { transform:translateY(0) rotate(0deg); }
+  50%     { transform:translateY(-5px) rotate(-2deg); }
+}
+
+/* ── IDLE REST POSES (triggered after N seconds of no taps) ── */
+
+/* Sit: character visually compresses + emoji swap handled in JS */
+.tap-char.pose-sit {
+  animation: poseSitDown .5s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+@keyframes poseSitDown {
+  0%   { transform:translateY(0) scaleY(1); }
+  60%  { transform:translateY(6px) scaleY(0.82); }
+  100% { transform:translateY(8px) scaleY(0.86); }
+}
+.tap-char.pose-sit-idle {
+  animation: poseSitBreathe 2.4s ease-in-out infinite;
+}
+@keyframes poseSitBreathe {
+  0%,100% { transform:translateY(8px) scaleY(0.86); }
+  50%     { transform:translateY(6px) scaleY(0.89); }
+}
+
+/* Stretch: side-to-side lean with arm-raise feel */
+.tap-char.pose-stretch {
+  animation: poseStretch 2.6s ease-in-out infinite;
+}
+@keyframes poseStretch {
+  0%,100% { transform:rotate(0deg) translateY(0); }
+  25%     { transform:rotate(-12deg) translateY(-4px); }
+  50%     { transform:rotate(0deg) translateY(0); }
+  75%     { transform:rotate(12deg) translateY(-4px); }
+}
+
+/* Drink water: tilt back motion */
+.tap-char.pose-drink {
+  animation: poseDrink 1.6s ease-in-out infinite;
+}
+@keyframes poseDrink {
+  0%,100% { transform:rotate(0deg); }
+  30%     { transform:rotate(-18deg) translateX(-3px); }
+  60%     { transform:rotate(-18deg) translateX(-3px); }
+}
+
+/* Sleepy/bored idle — after VERY long inactivity */
+.tap-char.pose-sleepy {
+  animation: poseSleepy 3s ease-in-out infinite;
+}
+@keyframes poseSleepy {
+  0%,100% { transform:translateY(8px) rotate(0deg); }
+  50%     { transform:translateY(10px) rotate(-4deg); }
+}
+
+/* ── WORKOUT POSE COMMANDS (Coach callouts during play) ── */
+
+/* Squat: deep compress + spring back, used as a "follow the coach" burst */
+.tap-char.pose-squat {
+  animation: poseSquat .6s cubic-bezier(.36,.07,.19,.97);
+}
+@keyframes poseSquat {
+  0%   { transform:scaleY(1) translateY(0); }
+  35%  { transform:scaleY(0.65) translateY(14px); }
+  65%  { transform:scaleY(1.15) translateY(-8px); }
+  100% { transform:scaleY(1) translateY(0); }
+}
+
+/* Push-up: forward lean + bob */
+.tap-char.pose-pushup {
+  animation: posePushup .7s ease-in-out;
+}
+@keyframes posePushup {
+  0%,100% { transform:rotate(0deg) translateY(0); }
+  25%     { transform:rotate(-20deg) translateY(6px); }
+  50%     { transform:rotate(-8deg) translateY(2px); }
+  75%     { transform:rotate(-20deg) translateY(6px); }
+}
+
+/* Jump: vertical leap with squash on landing */
+.tap-char.pose-jump {
+  animation: poseJump .55s cubic-bezier(.36,.07,.19,.97);
+}
+@keyframes poseJump {
+  0%   { transform:translateY(0) scaleY(1); }
+  35%  { transform:translateY(-38px) scaleY(1.1); }
+  60%  { transform:translateY(0) scaleY(0.8); }
+  100% { transform:translateY(0) scaleY(1); }
+}
+
+/* Flex: triumphant scale-pulse, used on big combo milestones */
+.tap-char.pose-flex {
+  animation: poseFlex .8s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes poseFlex {
+  0%   { transform:scale(1) rotate(0deg); }
+  40%  { transform:scale(1.35) rotate(-6deg); }
+  70%  { transform:scale(1.15) rotate(4deg); }
+  100% { transform:scale(1) rotate(0deg); }
+}
+
+/* Sparkle particles that accompany a pose-command callout */
+.pose-sparkle {
+  position:absolute; font-size:18px; pointer-events:none;
+  animation: sparklePop .7s ease-out forwards;
+}
+@keyframes sparklePop {
+  0%   { transform:translate(0,0) scale(0.4) rotate(0deg); opacity:1; }
+  100% { transform:translate(var(--sx,0), var(--sy,-40px)) scale(1) rotate(180deg); opacity:0; }
+}

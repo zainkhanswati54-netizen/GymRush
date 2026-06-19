@@ -1,0 +1,25 @@
+{
+  "name": "gymrush-idle-fitness-empire",
+  "version": "2.0.0",
+  "description": "GymRush — Idle Fitness Empire. A mobile idle clicker game built for Android via Capacitor.",
+  "main": "www/index.html",
+  "scripts": {
+    "start": "npx http-server www -p 8080 -o",
+    "cap:add:android": "npx cap add android",
+    "cap:sync": "npx cap sync",
+    "cap:open:android": "npx cap open android",
+    "build:android": "npx cap sync android && npx cap open android"
+  },
+  "keywords": ["game", "idle-clicker", "capacitor", "android", "fitness"],
+  "author": "",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0",
+    "http-server": "^14.1.1"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}

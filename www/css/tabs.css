@@ -1,0 +1,43 @@
+/* ═══════════════════════════════════════════════
+   tabs.css — Bottom Tab Bar & Tab Panels
+═══════════════════════════════════════════════ */
+.tab-bar {
+  display:flex; flex-shrink:0;
+  background:var(--steel);
+  border-top:1px solid rgba(255,255,255,0.05);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.tb-btn {
+  flex:1; padding:9px 0 7px;
+  background:none; border:none; color:var(--gray);
+  font-size:9px; font-weight:700; letter-spacing:1px;
+  text-transform:uppercase; cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+  transition:color .15s; touch-action:manipulation;
+  position:relative;
+}
+.tb-btn .tb-icon { font-size:18px; line-height:1; }
+.tb-btn.active { color:var(--volt); }
+.tb-btn.active::after {
+  content:''; position:absolute; bottom:0; left:20%; right:20%;
+  height:2px; background:var(--volt); border-radius:2px 2px 0 0;
+}
+.tb-badge {
+  position:absolute; top:4px; right:calc(50% - 16px);
+  background:var(--red); color:#fff; font-size:8px; font-weight:800;
+  border-radius:10px; padding:1px 4px; min-width:14px; text-align:center;
+}
+
+.tab-panels { flex:1; overflow:hidden; position:relative; }
+.tab-panel {
+  display:none; position:absolute; inset:0;
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  padding:10px 10px calc(10px + var(--safe));
+}
+.tab-panel.active { display:block; }
+
+.section-label {
+  font-family:'Bebas Neue', cursive;
+  font-size:15px; letter-spacing:2px; color:var(--gray);
+  margin:12px 0 6px 2px;
+}

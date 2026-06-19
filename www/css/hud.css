@@ -1,0 +1,87 @@
+/* ═══════════════════════════════════════════════
+   hud.css — Top HUD, Level Progress, Stats Row
+═══════════════════════════════════════════════ */
+.hud {
+  background:var(--steel);
+  border-bottom:1px solid rgba(200,255,0,0.12);
+  padding:10px 14px 8px;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-shrink:0; z-index:50;
+  gap:8px;
+}
+.hud-left { display:flex; flex-direction:column; }
+.hud-title {
+  font-family:'Bebas Neue', cursive;
+  font-size:20px; letter-spacing:3px;
+  color:var(--volt); line-height:1;
+}
+.hud-story-tick {
+  font-size:10px; color:var(--gray); max-width:160px;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.hud-center { display:flex; flex-direction:column; align-items:center; }
+.hud-level-ring {
+  width:42px; height:42px; border-radius:50%;
+  border:2px solid var(--volt);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Bebas Neue', cursive; font-size:20px; color:var(--volt);
+  background:rgba(200,255,0,0.06);
+  box-shadow:0 0 12px rgba(200,255,0,0.2);
+  position:relative;
+}
+.hud-level-label { font-size:9px; color:var(--gray); letter-spacing:1px; margin-top:1px; }
+.hud-right { display:flex; flex-direction:column; align-items:flex-end; gap:3px; }
+.coin-pill {
+  display:flex; align-items:center; gap:5px;
+  background:rgba(255,215,0,0.1); border:1px solid rgba(255,215,0,0.3);
+  border-radius:20px; padding:4px 10px;
+}
+.coin-pill .amount {
+  font-family:'Bebas Neue', cursive; font-size:18px; color:var(--gold);
+  line-height:1; min-width:60px; text-align:right;
+}
+.prestige-pill {
+  display:flex; align-items:center; gap:4px;
+  background:rgba(255,95,31,0.1); border:1px solid rgba(255,95,31,0.25);
+  border-radius:12px; padding:2px 8px; font-size:10px; color:var(--fire2);
+}
+.music-toggle-hud {
+  width:30px; height:30px; border-radius:50%;
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+  display:flex; align-items:center; justify-content:center;
+  font-size:14px; cursor:pointer; touch-action:manipulation; flex-shrink:0;
+}
+
+.level-progress-wrap {
+  padding:0 14px 6px; flex-shrink:0;
+  background:var(--steel);
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.lp-labels {
+  display:flex; justify-content:space-between;
+  font-size:10px; color:var(--gray); margin-bottom:3px;
+}
+.lp-bar-bg {
+  height:6px; background:rgba(255,255,255,0.07); border-radius:4px; overflow:hidden;
+}
+.lp-bar-fill {
+  height:100%; border-radius:4px;
+  background:linear-gradient(90deg, var(--volt), var(--fire));
+  transition:width .5s cubic-bezier(.4,0,.2,1);
+  box-shadow:0 0 8px rgba(200,255,0,0.4);
+}
+
+.stats-row {
+  display:grid; grid-template-columns:repeat(3,1fr);
+  gap:6px; padding:8px 10px; flex-shrink:0;
+}
+.stat-card {
+  background:var(--chrome); border-radius:10px;
+  padding:8px 6px; text-align:center;
+  border:1px solid rgba(255,255,255,0.06);
+}
+.stat-card .sv {
+  font-family:'Bebas Neue', cursive;
+  font-size:20px; color:var(--volt); line-height:1;
+}
+.stat-card .sl { font-size:9px; color:var(--gray); letter-spacing:1px; text-transform:uppercase; margin-top:1px; }
